@@ -313,6 +313,7 @@ ol.gq li::before{content:counter(q);position:absolute;left:9px;top:7px;width:23p
     <button class="tab" role="tab" data-tab="wa" aria-selected="false">Seguimiento por WhatsApp</button>
     <button class="tab" role="tab" data-tab="correo" aria-selected="false">Seguimiento por correo</button>
     <button class="tab" role="tab" data-tab="webinar" aria-selected="false">Webinar</button>
+    <button class="tab" role="tab" data-tab="segwb" aria-selected="false">Seguimiento Webinar</button>
     <button class="tab" role="tab" data-tab="proforma" aria-selected="false">Proforma</button>
     <button class="tab" role="tab" data-tab="contrato" aria-selected="false">Contrato</button>
   </nav>
@@ -323,6 +324,7 @@ ol.gq li::before{content:counter(q);position:absolute;left:9px;top:7px;width:23p
     <div class="panel" data-panel="wa" hidden></div>
     <div class="panel" data-panel="correo" hidden></div>
     <div class="panel" data-panel="webinar" hidden></div>
+    <div class="panel" data-panel="segwb" hidden></div>
     <div class="panel" data-panel="proforma" hidden>
       <div class="pf-tools">
         <div class="fld"><label for="pf-fecha">Fecha</label><input type="date" id="pf-fecha"></div>
@@ -391,6 +393,7 @@ function tokens() {
     sep: V(soles(S.pf.sep)),
     cuo: V(soles(S.pf.cuota)),
     hrs: V(String(S.pf.horas)),
+    wini: V(wbHora(S.wb.ini).replace('p.m.', 'p. m.').replace('a.m.', 'a. m.')), wsem: V((wbL().dow !== undefined ? WBN.d[wbL().dow] : '[día]').toLowerCase()), wcap: V(wbL().cap),
     wcuando: V(wbL().cuando), wdia: V(wbL().dia), whora: V(wbL().hora), wlink: V(S.wb.link || '[enlace de Zoom]'),
     lo: u ? (f ? 'la' : 'lo') : 'te',
     Lo: u ? (f ? 'La' : 'Lo') : 'Te',
@@ -604,7 +607,7 @@ function seguimiento(mode) {
 }
 
 function buildAll() {
-  return { bases: buildBases(), llamada: buildLlamada(), wa: seguimiento('wa'), correo: seguimiento('mail'), webinar: buildWebinar() };
+  return { bases: buildBases(), llamada: buildLlamada(), wa: seguimiento('wa'), correo: seguimiento('mail'), webinar: buildWebinar(), segwb: buildSegWb() };
 }
 
 
@@ -887,7 +890,7 @@ function go(tab, anchor) {
   document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   document.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== tab; });
   if (tab === 'proforma' || tab === 'contrato') {
-    const pnl = document.querySelector('[data-panel="' + tab + '"]'), bar = document.querySelector('.pf-tools:not(.ct-tools)');
+    const pnl = document.querySelector('[data-panel="' + tab + '"]'), bar = document.querySelector('.pf-tools:not(.ct-tools):not(.wb-tools)');
     if (pnl && bar && bar.parentNode !== pnl) pnl.prepend(bar);
   }
   if (tab === 'contrato') renderContrato();
@@ -936,6 +939,43 @@ function buildWebinar() {
     <div class="wb-art"><canvas id="wb-canvas" width="1024" height="1536"></canvas></div>
     <div class="wb-msg"><h3 class="subh">Mensaje para enviar con la invitación</h3>${wa(WB_MSG)}</div>
   </div>`;
+}
+
+const SEG_WB = [
+  ['Antes de la clase', 'Registrados · el día antes de la masterclass', [
+    ['El día antes · mañana', '🚨 *ESTAMOS CERRANDO LOS REGISTROS*📚\n\nSabemos que llevas tiempo pensando en escribir un libro, pero no sabes por dónde comenzar. *No necesitas ser escritor. Necesitas descubrir que tienes algo valioso que compartir.*\n\nMañana a las *{wini} (hora de Perú)*, tendremos nuestra masterclass GRATUITA: *EL PODER DE TU PRIMER LIBRO*\n\nDescubrirás cómo convertir tus experiencias, conocimientos e ideas en un libro y conocerás el camino para hacerlo realidad.\n\n💜 Si escribir tu libro sigue siendo uno de tus sueños, esta es la oportunidad de dar el primer paso.\n\n👉 *REGÍSTRATE AQUÍ:* https://forms.gle/MVDYaGsByHtjtFTq7 o envíame tu Nombre Completo y Correo electrónico para apoyarte.\n\n¡Nos encantará acompañarte! 📚✨\n\n*Arquitectas de Autores Publicados*'],
+    ['El día antes · tarde', '📚 Mañana tu libro estará más cerca de lo que crees.\nNos encontramos mañana {wsem} a las {wini} en la clase magistral El Poder de Tu Primer Libro.\nSerá un espacio para descubrir cómo transformar tu experiencia y conocimiento en ese libro que llevas tiempo pensando escribir.\n🔗 Guarda desde ahora tu enlace de acceso a Zoom: {wlink}\n\n✍️ Ten a mano papel y lápiz. Queremos que no solo vengas a escuchar, sino que empieces a darle forma al libro que te debes.\nNos vemos mañana. 📖✨']
+  ]],
+  ['El día de la clase', 'Recordatorios de la mañana hasta que abrimos la sala', [
+    ['El mismo día', '☀️ ¡Hoy es el día! Hoy a las {wini} nos encontramos en El Poder de Tu Primer Libro.\n\nReserva este espacio para ti. Tal vez esa idea que lleva meses —o años— esperando pueda empezar a convertirse hoy en algo mucho más concreto.\n\n✍️ Ten papel y lápiz a mano y, sobre todo, trae esa idea, experiencia o conocimiento que sabes que merece convertirse en un libro.\n\n🔗 Tu acceso a Zoom:\n{wlink}\n\nIngresa a las {wini} 📚'],
+    ['Dos horas antes', '📚 Hoy tu libro estará más cerca de lo que crees.\n\nNos encontramos en tan solo dos horas, ingresa a las {wini} a la clase magistral *El Poder de Tu Primer Libro*.\n\nSerá un espacio para descubrir cómo transformar tu experiencia y conocimiento en ese libro que llevas tiempo pensando escribir.\n\n🔗 Guarda desde ahora tu enlace de acceso a Zoom: {wlink}\n\n✍️ Ten a mano papel y lápiz. Queremos que no solo vengas a escuchar, sino que empieces a darle forma al libro que te debes. 📖✨'],
+    ['20 minutos antes', '🔴 Estamos a punto de comenzar El Poder de Tu Primer Libro. 📖\n\nEntra y acompáñanos desde el inicio:\n🔗 INGRESA AQUÍ:\n{wlink}\n\n✍️ Ten papel y lápiz contigo.\n\n¡Te esperamos dentro! 📚💫'],
+    ['Ya abrimos sala', 'Ya abrimos sala de clases ☀️ nos encontramos en El Poder de Tu Primer Libro.\n\n✍️ Ten papel y lápiz a mano y, sobre todo, trae esa idea, experiencia o conocimiento que sabes que merece convertirse en un libro.\n\n🔗 Tu acceso a Zoom:\n\n{wlink}\n\nIngresa YA 📚']
+  ]],
+  ['Durante la clase', 'Registrados que todavía no ingresan y nuevos leads', [
+    ['Luego de la llamada', '¡Hola! 😊💜\n\nTe estaba llamando porque ya comenzamos nuestra masterclass gratuita *«El Poder de tu Primer Libro»* y todavía no te vemos en la sala. 📖✨\n\n¡Aún estás a tiempo de acompañarnos! No queremos que te pierdas esta oportunidad de descubrir cómo dar los primeros pasos hacia tu libro publicado.\n\n🔴 *¡Estamos en vivo!*\n\n👉 *Ingresa aquí:* {wlink}\n\n¡Te esperamos! 📚💜\n\n*Arquitectas de Autores Publicados*'],
+    ['Aún estás a tiempo', '👀 ¿Todavía no has podido entrar?\n\n¡Aún estás a tiempo! Ya comenzamos El Poder de Tu Primer Libro, pero todavía puedes sumarte. 📚\n\n🔗 Entra ahora a la sala: {wlink}\n\nNo dejes que unos minutos de retraso se conviertan en otra razón para seguir postergando ese libro.\n\nTe esperamos dentro. ✨'],
+    ['Nuevo lead', '¡Hola! 👋📚\n\nSoy {arq}, de *Arquitectas de Autores Publicados*. 💜\n\n¡Acabamos de recibir tu solicitud para conocer cómo podemos acompañarte a escribir y publicar tu libro!\n\nY llegaste en un momento especial. ✨\n\n🔴 *¡Estamos por comenzar nuestra masterclass GRATUITA «El Poder de tu Primer Libro»!*\n\nEn ella descubrirás cómo transformar tus conocimientos y experiencias en un libro, aunque nunca hayas escrito uno.\n\n📖 *¡Te invito a acompañarnos ahora!*\n\n👉 Escribe *LIBRO* si deseas entrar y te envío el link\n\n¡Es una excelente oportunidad para conocer nuestra metodología y dar tu primer paso como autor publicado! 💜']
+  ]],
+  ['Después de la clase', 'Asistentes, no asistentes y quienes necesitan seguimiento', [
+    ['Al terminar · asistió', 'Hola, 📘 con nuestro encuentro no terminaste una clase. *Empezaste a mirar tu libro de otra manera.*\n\nGracias por acompañarnos en *El Poder de Tu Primer Libro*.\n\nCompártenos qué fue lo que más te gustó de la actividad. ¿Qué fue lo que más resonó contigo?'],
+    ['Al terminar · NO asistió', 'Te echamos de menos en la masterclass de esta noche.\nSé que a veces aparecen imprevistos.\nQuería preguntarte algo antes de cerrar:\n¿Sigues teniendo interés en descubrir cómo convertir tu experiencia en un libro?'],
+    ['Asistente silencioso · mensaje', '¡Hola! 😊\n\nGracias por acompañarnos ayer en *El Poder de tu Primer Libro*. 📖✨\n\nMe gustaría conocer tu opinión, porque para nosotras es muy valioso saber qué se llevan quienes participan en nuestras clases.\n\n*¿Qué fue lo que más te gustó o te hizo reflexionar sobre tu propio libro?*\n\nMe encantará leerte.'],
+    ['Asistente silencioso · si responde', '¡Qué alegría saberlo! 😊💜\n\nY después de conocer el camino para escribir y publicar tu libro, ¿sientes que podrías comenzar por tu cuenta o que necesitarías acompañamiento para lograrlo? 📖'],
+    ['Llamada al día siguiente · apertura', '¡Hola! Soy {arq}.\n\nTe llamaba para agradecerte por acompañarnos ayer en la masterclass.\n\n¿Tienes dos minutitos? Me gustaría conocer qué te pareció.'],
+    ['Llamada al día siguiente · continuar', '¡Qué interesante! Y ahora que conoces nuestro método, ¿cómo ves la posibilidad de hacer realidad tu propio libro?\n\n¿Qué necesitarías para dar ese siguiente paso?'],
+    ['24 horas después', '✨ Ayer hablamos de convertir experiencia en legado.\nHoy la pregunta es más sencilla:\n¿Vas a seguir pensando en escribir tu libro o vas a empezar a construirlo?\nSi quieres que te expliquemos cómo funciona nuestro acompañamiento para llevar tu libro desde la idea hasta su publicación, respóndenos:\nQUIERO MI LIBRO 📘\ny te contamos los próximos pasos.'],
+    ['48 horas después', '⏳ Han pasado 48 horas desde El Poder de Tu Primer Libro.\nY quizá todavía estés pensando si este es el momento de escribir el tuyo.\nRecuerda que casi nunca aparece “el momento perfecto”. Lo que sí aparece es una decisión.\nSi sabes que tienes una experiencia, un conocimiento o una historia que merece convertirse en libro, nos encantará acompañarte para transformarla en una obra estructurada y llevarla hasta su publicación.\n📘 Conoce nuestra plataforma y evalúa si es para ti, respóndenos por privado:\nQUIERO AVANZAR\ny te mostramos.\nNo dejes que esta vez vuelva a convertirse en “algún día”.'],
+    ['Dijo «pago mañana» · mensaje', '¡Hola! 😊\n\n¿Cómo estás?\n\n¡Qué alegría que ayer, durante *El Poder de tu Primer Libro*, decidieras dar el paso hacia tu libro publicado! 📖✨\n\nComo quedamos en que hoy formalizarías tu reserva, quería saber si pudiste organizarte para realizar el abono o si hay algún detalle en el que pueda ayudarte.\n\n¡Quedo atenta para acompañarte en este comienzo! 📚💪🏼'],
+    ['Dijo «pago mañana» · llamada', '¡Hola!\nTe llamo un momentito porque ayer conversamos sobre tu incorporación a la Incubadora y quedamos en que hoy realizarías la reserva.\nQuería saber si todo sigue en pie o si necesitas algún apoyo.'],
+    ['Registrados que no fueron · versión 1', 'Hola, te escribe {arq} del equipo de Arquitectas de Autores Publicados\n\nVimos que te registraste a nuestra clase, pero no pudiste acompañarnos.\n\n👀 Quizás hoy sea el momento de cruzar la línea, queremos invitarte nuevamente a una *Clase Magistral EN VIVO gratuita hoy a las {wini}*\n\nVamos a mostrarte qué necesitas para pasar de tener el deseo de escribir un libro… a convertirte realmente en autor. 📖✨\nY hay algo que quiero que descubras durante la clase. 😉\n\n🔗 Aprovecha tu nueva oportunidad a través de este link: {wlink}\n\n🕔 Hoy | {wini} | Zoom\n\nConvirtamos juntos talentos en libros ✨'],
+    ['Registrados que no fueron · versión 2', 'Hola, te escribe {arq} del equipo de Arquitectas de Autores Publicados\n\nVimos que te registraste a nuestra clase, pero no pudiste acompañarnos.\n\n👀 Quizás hoy sea el momento de cruzar la línea, queremos invitarte nuevamente a una *Clase Magistral EN VIVO gratuita hoy a las {wini}*\n\nVamos a mostrarte qué necesitas para pasar de tener el deseo de escribir un libro… a convertirte realmente en autor. 📖✨\nY hay algo que quiero que descubras durante la clase. 😉\n\nEscribe *LIBRO* y te envío el link de ingreso.\n\n🕔 Hoy | ya abrimos sala | Zoom\n\nConvirtamos juntos talentos en libros ✨'],
+    ['Encuesta rápida', '¿Qué tipo de libro deseas escribir?\nAutobiográfico\nTécnico o Profesional\nNovela o Cuentos\nOtro']
+  ]]
+];
+function buildSegWb() {
+  const sec = (i, n, title, sub, items) => `<section class="blk blk${(i % 3) + 1}"><div class="sh"><span class="sn">${n}</span><div><h2>${title}</h2><p>${sub}</p></div></div><div class="msgs">${items.map(it => card(it[0], wa(it[1]))).join('')}</div></section>`;
+  return `<p class="sm wb-hint">${T('Estos mensajes usan la fecha, la hora y el enlace de Zoom de la pestaña Webinar. Ahora: {wcap}, de {whora}')}</p>` + SEG_WB.map((s, i) => sec(i, i + 1, s[0], s[1], s[2])).join('');
 }
 
 function init() {
