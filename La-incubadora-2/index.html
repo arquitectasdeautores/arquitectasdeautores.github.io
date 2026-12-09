@@ -118,6 +118,12 @@ body{font-family:var(--font-body);font-size:var(--type-body);line-height:1.65}
 .pcard .pc-guar-title::before,.pcard .pc-guar-title::after{content:none;display:none}
 @media(max-width:480px){.pcard .pc-publication{padding:19px 10px 7px}.pcard .pc-date2{padding:12px 13px;gap:6px;font-size:12px}.pcard .pc-date2 svg{width:18px;height:18px}.pcard .pc-date2 strong{font-size:16px}.pcard .pc-guar{padding:13px 16px 18px;font-size:12px;line-height:1.7}.pcard .pc-guar-title{font-size:12px;gap:7px;margin-bottom:8px}.pcard .pc-guar-title .pc-shield{width:24px;height:26px;flex-basis:24px}}
 
+
+/* Ajuste de jerarquía del cierre, únicamente en pantallas móviles. */
+@media (max-width: 760px) {
+  .closing-cta .cta-sub { font-size: var(--type-meta); }
+  .closing-cta .cta-lead { font-size: clamp(22px, 6vw, 28px); }
+}
 </style>
 
 <div class="page">
@@ -267,6 +273,10 @@ body{font-family:var(--font-body);font-size:var(--type-body);line-height:1.65}
         <details>
           <summary>¿Cuánto tiempo necesito dedicarle?</summary>
           <p>Depende del tipo de libro. En general, el programa está diseñado para que, con unas cuatro horas a la semana, una de ellas con tu mentora, puedas terminar y publicar tu libro en 12 semanas.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesito para empezar?</summary>
+          <p>Solo necesitas reservar tu lugar, saber usar una computadora y contar con una suscripción a ChatGPT Plus. No tienes que ser experto en tecnología; te guiaremos en el uso de las herramientas.</p>
         </details>
         <details>
           <summary>Si se usa inteligencia artificial, ¿el libro será realmente mío?</summary>
