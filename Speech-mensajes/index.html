@@ -398,7 +398,7 @@ function tokens() {
     cuo: V(soles(S.pf.cuota)),
     hrs: V(String(S.pf.horas)),
     wini: V(wbHora(S.wb.ini).replace('p.m.', 'p. m.').replace('a.m.', 'a. m.')), wsem: V((wbL().dow !== undefined ? WBN.d[wbL().dow] : '[día]').toLowerCase()), wcap: V(wbL().cap),
-    wcuando: V(wbL().cuando), wdia: V(wbL().dia), whora: V(wbL().hora), wlink: V(S.wb.link || '[enlace de Zoom]'),
+    wcuando: V(wbL().cuando), wdia: V(wbL().dia), wdiaC: V(wbL().dia.charAt(0).toUpperCase() + wbL().dia.slice(1)), wdiaSC: V(wbL().hoyS), wotro: V(wbL().otro), wotrod: V(wbL().otro.replace(/^el /, 'del ')), whora: V(wbL().hora), wlink: V(S.wb.link || '[enlace de Zoom]'),
     lo: u ? (f ? 'la' : 'lo') : 'te',
     Lo: u ? (f ? 'La' : 'Lo') : 'Te',
     le: u ? 'le' : 'te',
@@ -556,7 +556,13 @@ function buildLlamada() {
   const R3 = block(0, 'R', 'Cierre · Cierre de ventas', 'Cierre de ventas',
     `<div class="cols3">${c_c1}${c_c2}${c_c3}${c_c4}${c_c5}${c_c6}</div>`);
 
-  return A + U + T3 + O + R1 + R2 + R3;
+  /* W · Invitación al webinar por llamada */
+  const w_ap = mc('APERTURA', gb('«{saludo}, {n}. ¡Qué gusto saludar{lo}! Soy {arq}, de Arquitectas de Autores Publicados.\n\n{wdiaSC} daremos una clase que {U:puede interesarle|puede interesarte}. Enseñaremos cómo las personas pueden escribir y publicar sus libros sin necesidad de invertir en una editorial y sin ser escritores profesionales.\n\nSé que hace mucho {U:tiene|tienes} la ilusión de escribir {su} libro, por eso {lo} llamo. La clase es gratuita, empieza a las {wini} y {U:puede|puedes} conectarse por Zoom.\n\n¿{U:Desea|Deseas} que {le} envíe la invitación?»', 'Di'));
+  const w_si = mc('SI DICE QUE SÍ', gb('«Genial, se la envío en este momento, junto con el enlace para que {U:pueda|puedas} conectarse.»', 'Di'));
+  const w_no = mc('SI DICE QUE NO', gb('«Si {le} interesa, haremos otra {wotro}. ¿{U:Le gustaría|Te gustaría} asistir?»', 'Di') + gb('«Genial, {le} envío el enlace y la invitación para la clase {wotrod}.»', 'Si dice que sí', 'alt'));
+  const W = block(1, 'W', 'Invitación al webinar', 'Llamada a quienes pidieron información sobre escribir su libro · la fecha, la hora y el día alterno salen de la tarjeta «Invitación al webinar»',
+    `<div class="cols2s">${w_ap}<div class="stk">${w_si}${w_no}</div></div>`);
+  return A + U + T3 + O + R1 + R2 + R3 + W;
 }
 
 /* ===== Pestaña 3 · El seguimiento ===== */
@@ -909,11 +915,13 @@ const wbHora = v => { const p = (v || '').split(':'); if (p.length < 2) return '
 function wbL() {
   const w = S.wb, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(w.fecha || '');
   const hora = wbHora(w.ini) + ' a ' + wbHora(w.fin);
-  if (!m) return { fecha: '[fecha]', dia: '[fecha]', cuando: '[fecha]', hora, cap: '[fecha]' };
+  if (!m) return { fecha: '[fecha]', dia: '[fecha]', cuando: '[fecha]', hora, cap: '[fecha]', otro: '[otro día]', diaS: '[día]', hoyS: 'Hoy [día]' };
   const d = new Date(+m[1], +m[2] - 1, +m[3]), n = new Date();
   const hoy = d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
   const nom = WBN.d[d.getDay()], low = nom.toLowerCase() + ' ' + d.getDate() + ' de ' + WBN.m[d.getMonth()];
-  return { cap: nom + ' ' + d.getDate() + ' de ' + WBN.m[d.getMonth()], dia: hoy ? 'hoy' : 'el ' + low, cuando: hoy ? 'de hoy' : 'del ' + low, hora, dow: d.getDay() };
+  const od = new Date(d), ow = d.getDay() === 0 ? 4 : 0; do { od.setDate(od.getDate() + 1); } while (od.getDay() !== ow);
+  const otro = 'el ' + WBN.d[od.getDay()].toLowerCase() + ' ' + od.getDate() + ' de ' + WBN.m[od.getMonth()];
+  return { cap: nom + ' ' + d.getDate() + ' de ' + WBN.m[d.getMonth()], dia: hoy ? 'hoy' : 'el ' + low, cuando: hoy ? 'de hoy' : 'del ' + low, hora, dow: d.getDay(), otro, diaS: (hoy ? 'hoy ' : 'el ') + nom.toLowerCase(), hoyS: 'Hoy ' + nom.toLowerCase() };
 }
 function wbDraw() {
   const cv = document.getElementById('wb-canvas');
