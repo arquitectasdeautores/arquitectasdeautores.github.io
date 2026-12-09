@@ -4,7 +4,6 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>¡Tu lugar está reservado! – Arquitectas de Autores Publicados</title>
-<meta name="meta-pixel-placeholder" content=""/>
 <style>
 :root{
   --navy:#0B1D3A;
@@ -40,8 +39,7 @@ body{
 .spark:before,.spark:after{content:"";display:block;width:50px;height:1px;background:var(--gold);opacity:.7}
 h1{font-size:28px;line-height:1.1;text-transform:uppercase;color:var(--navy);margin:0 0 6px;letter-spacing:.04em;font-weight:700}
 .gold{color:var(--gold)}
-.saludo{font-size:15px;color:var(--gold);margin:6px 0 10px;font-style:italic;display:block;min-height:0}
-.card-text{font-size:14px;color:var(--text);line-height:1.6;margin:0}
+.card-text{font-size:14px;color:var(--text);line-height:1.6;margin:10px 0 0}
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:22px 0}
 .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);opacity:.7;margin:0 0 14px;font-weight:600;display:block}
 form{display:flex;flex-direction:column;gap:12px;text-align:left}
@@ -51,31 +49,16 @@ input[type=text],input[type=email],input[type=tel]{
   font-family:inherit;font-size:14px;color:var(--navy);background:#fff;
 }
 input:focus{outline:2px solid rgba(201,151,60,.4);border-color:var(--gold)}
-.cf-wrap{display:flex;justify-content:center;margin:6px 0}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:10px;
   background:var(--navy);color:#fff;border:0;border-radius:6px;
   padding:13px 20px;font-size:13px;letter-spacing:.08em;font-weight:600;
-  font-family:inherit;cursor:pointer;width:100%;
+  font-family:inherit;cursor:pointer;width:100%;margin-top:6px;
 }
 .btn:disabled{opacity:.6;cursor:default}
-.btn-wa{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  background:#25D366;color:#fff;border-radius:6px;padding:13px 20px;
-  font-size:13px;letter-spacing:.08em;font-weight:600;text-decoration:none;margin-top:4px;
-}
-.btn-wa:hover{opacity:.9}
-.hidden{display:none}
-.steps{display:flex;flex-direction:column;gap:12px;text-align:left;margin:0 0 20px}
-.step{display:flex;align-items:flex-start;gap:12px}
-.step-num{
-  width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
-  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px;
-}
-.step-text{font-size:13px;line-height:1.55;color:var(--text)}
-.step-text strong{color:var(--navy);font-weight:600}
-.foot{text-align:center;padding:16px 20px;font-size:11px;letter-spacing:.06em;color:#8a8fa0;border-top:1px solid rgba(201,151,60,.20)}
 .error{color:#a33;font-size:13px;text-align:left;margin:0}
+.ok{color:var(--text);font-size:13px;text-align:center;margin:6px 0 0}
+.foot{text-align:center;padding:16px 20px;font-size:11px;letter-spacing:.06em;color:#8a8fa0;border-top:1px solid rgba(201,151,60,.20)}
 </style>
 </head>
 <body>
@@ -84,58 +67,38 @@ input:focus{outline:2px solid rgba(201,151,60,.4);border-color:var(--gold)}
     <img class="logo" src="https://assets.cdn.filesafe.space/x4KFf0DMn9gQJ5xjhHaR/media/6a290a39dca942f7b3dc1456.png" alt="Arquitectas de Autores Publicados"/>
     <div class="spark">✦</div>
     <h1>¡Tu lugar<br><span class="gold">está reservado!</span></h1>
-    <span class="saludo" id="saludo"></span>
     <p class="card-text">Felicitaciones por dar este paso.</p>
 
     <div class="divider"></div>
 
-    <!-- Paso 1: formulario -->
-    <div id="bloque-form">
-      <span class="label">Importante, completa tus datos para empezar</span>
-      <form id="form-gracias" novalidate>
-        <input type="hidden" name="vsl" value="VSL2"/>
-        <input type="hidden" name="origen" value="pagina_gracias"/>
+    <span class="label">Importante, completa tus datos para empezar</span>
+    <form id="form-gracias" novalidate>
+      <input type="hidden" name="vsl" value="VSL2"/>
+      <input type="hidden" name="origen" value="pagina_gracias"/>
 
-        <div>
-          <label for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" name="nombre" required autocomplete="name"/>
-        </div>
-        <div>
-          <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" required autocomplete="email"/>
-        </div>
-        <div>
-          <label for="whatsapp">WhatsApp (con código de país)</label>
-          <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" placeholder="51 999 999 999"/>
-        </div>
-
-        <div class="cf-wrap">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFt2HctZq_FlRz_k" data-theme="light" data-appearance="interaction-only"></div>
-        </div>
-
-        <p class="error hidden" id="error-form"></p>
-
-        <button type="submit" class="btn" id="btn-enviar">Enviar mis datos para inscribirme en el programa</button>
-      </form>
-    </div>
-
-    <!-- Paso 2: confirmación y WhatsApp (se muestra al enviar) -->
-    <div id="bloque-ok" class="hidden">
-      <span class="label">Siguiente paso</span>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text"><strong>Escríbeme por WhatsApp para empezar.</strong> Trabajaremos juntas, y pronto tu libro será una realidad.</div>
-        </div>
+      <div>
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required autocomplete="name"/>
       </div>
-      <a id="btn-confirmar" class="btn-wa" href="#" target="_blank" rel="noopener">📲 Escribirme por WhatsApp</a>
-    </div>
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required autocomplete="email"/>
+      </div>
+      <div>
+        <label for="whatsapp">WhatsApp (con código de país)</label>
+        <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" placeholder="51 999 999 999"/>
+      </div>
+
+      <p class="error" id="error-form" hidden></p>
+      <p class="ok" id="ok-form" hidden></p>
+
+      <button type="submit" class="btn" id="btn-enviar">Enviar mis datos para inscribirme en el programa</button>
+    </form>
   </div>
 </div>
 
 <div class="foot">© 2026 Arquitectas de Autores Publicados · Todos los derechos reservados</div>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function(){
   var WEBHOOK = 'https://hook.us2.make.com/ohxlncqhaoc3ue6gvv0xwgulrj4rq3bj';
@@ -143,28 +106,26 @@ input:focus{outline:2px solid rgba(201,151,60,.4);border-color:var(--gold)}
   var form = document.getElementById('form-gracias');
   var btn = document.getElementById('btn-enviar');
   var err = document.getElementById('error-form');
-
-  function mostrarError(msg){
-    err.textContent = msg;
-    err.classList.remove('hidden');
-  }
+  var ok = document.getElementById('ok-form');
+  var textoBoton = btn.textContent;
 
   form.addEventListener('submit', async function(e){
     e.preventDefault();
-    err.classList.add('hidden');
+    err.hidden = true;
+    ok.hidden = true;
 
-    var nombre = form.nombre.value.trim();
-    var email = form.email.value.trim();
-    var wa = form.whatsapp.value.replace(/\s+/g,'');
+    var nombre = document.getElementById('nombre').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var wa = document.getElementById('whatsapp').value.replace(/\s+/g,'');
     if(!nombre || !email || !wa){
-      mostrarError('Completa tu nombre, correo y WhatsApp.');
+      err.textContent = 'Completa tu nombre, correo y WhatsApp.';
+      err.hidden = false;
       return;
     }
-    var turnstileToken = form.querySelector('[name="cf-turnstile-response"]');
-    if(!turnstileToken || !turnstileToken.value){
-      mostrarError('Espera un momento a que termine la verificación y vuelve a enviar.');
-      return;
-    }
+
+    // Se abre WhatsApp de inmediato, dentro del mismo clic (así el navegador no lo bloquea)
+    var msg = '¡Hola! Soy ' + nombre + '. Me acabo de inscribir al programa La Incubadora de Autores.';
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
 
     btn.disabled = true;
     btn.textContent = 'Enviando...';
@@ -173,23 +134,16 @@ input:focus{outline:2px solid rgba(201,151,60,.4);border-color:var(--gold)}
       var data = new FormData(form);
       var res = await fetch(WEBHOOK, { method:'POST', body:data });
       var json = await res.json();
-      if(json.success){
-        document.getElementById('saludo').textContent = '¡Bienvenida, ' + nombre + '!';
-        var msg = '¡Hola! Me acabo de inscribir al programa La Incubadora de Autores.\n\n' +
-                  '• Mi nombre es: ' + nombre + '\n\n' +
-                  'Acabo de dar el siguiente paso con La Incubadora. ¿Empezamos?';
-        document.getElementById('btn-confirmar').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-        form.classList.add('hidden');
-        document.getElementById('bloque-form').classList.add('hidden');
-        document.getElementById('bloque-ok').classList.remove('hidden');
-        if(typeof fbq === 'function') fbq('track', 'Lead');
-      } else {
-        throw new Error('respuesta');
-      }
+      if(!json.success) throw new Error('respuesta');
+      ok.textContent = '¡Listo! Tus datos quedaron registrados.';
+      ok.hidden = false;
+      if(typeof fbq === 'function') fbq('track', 'Lead');
     }catch(error){
+      err.textContent = 'Hubo un problema al guardar tus datos. Por favor, intenta nuevamente.';
+      err.hidden = false;
+    }finally{
       btn.disabled = false;
-      btn.textContent = 'Enviar mis datos para inscribirme en el programa';
-      mostrarError('Hubo un problema al enviar. Por favor, intenta nuevamente.');
+      btn.textContent = textoBoton;
     }
   });
 })();
