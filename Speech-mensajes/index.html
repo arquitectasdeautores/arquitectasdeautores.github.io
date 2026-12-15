@@ -17,7 +17,7 @@ header{padding-bottom:16px;border-bottom:2px solid var(--gold)}
 header .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
 header h1{font-size:24px;margin:6px 0 4px;font-weight:700}
 header p{margin:0;color:var(--slate);font-size:12px}
-.ctrl{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:20px 0 6px;display:grid;grid-template-columns:1.25fr .95fr .95fr 2fr 1.15fr 1.3fr;gap:12px 14px;align-items:end;box-shadow:0 1px 3px rgba(32,52,71,.06)}
+.ctrl{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:20px 0 6px;display:grid;grid-template-columns:1.2fr .9fr .9fr 1.9fr 1.1fr 1.1fr 1.2fr;gap:12px 14px;align-items:end;box-shadow:0 1px 3px rgba(32,52,71,.06)}
 .fld label,.fld .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:5px}
 .fld input[type=text],.fld input[type=date],.fld select{width:100%;padding:9px 10px;border:1px solid #bccbd3;border-radius:8px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
 .fld input:focus,.fld select:focus{outline:2px solid var(--teal);outline-offset:1px}
@@ -307,6 +307,7 @@ ol.gq li::before{content:counter(q);position:absolute;left:9px;top:7px;width:23p
       <label><input type="radio" name="saludo" value="t" checked><span>Buenas tardes</span></label>
       <label><input type="radio" name="saludo" value="n"><span>Buenas noches</span></label></div></div>
     <div class="fld"><label for="f-fecha">Inicio del programa</label><input type="date" id="f-fecha" value="2026-12-04"></div>
+    <div class="fld"><label for="f-pub">Publicación del libro</label><input type="date" id="f-pub"></div>
     <div class="fld"><label for="f-arq">Arquitecta</label><select id="f-arq"><option>Jaqueline Rincón</option><option selected>Consuelo Alarcón</option></select></div>
     <p class="hint" id="hint-pub"></p>
   </section>
@@ -627,7 +628,8 @@ S.pf = { fecha: '', modo: 'g', horas: 50, sep: 270, cuota: 370, sem: 12, pago: '
 const SEM_W = { 4: ['cuatro (4)', 'CUATRO'], 8: ['ocho (8)', 'OCHO'], 12: ['doce (12)', 'DOCE'], 16: ['dieciséis (16)', 'DIECISÉIS'], 20: ['veinte (20)', 'VEINTE'], 24: ['veinticuatro (24)', 'VEINTICUATRO'] };
 const MES_W = ['', 'un mes', 'dos meses', 'tres meses', 'cuatro meses', 'cinco meses', 'seis meses'];
 function addMonthsUTC(d, n) { const r = new Date(d.getTime()), day = r.getUTCDate(); r.setUTCDate(1); r.setUTCMonth(r.getUTCMonth() + n); const last = new Date(Date.UTC(r.getUTCFullYear(), r.getUTCMonth() + 1, 0)).getUTCDate(); r.setUTCDate(Math.min(day, last)); return r; }
-function pubOf(ini) { if (!ini) return null; return addMonthsUTC(new Date(ini.getTime() + 93 * 86400000), (S.pf.sem - 12) / 4); }
+function pubAuto(ini) { return ini ? addMonthsUTC(new Date(ini.getTime() + 93 * 86400000), (S.pf.sem - 12) / 4) : null; }
+function pubOf(ini) { if (S.pubManual) { const p = parseD(S.pubFecha); if (p) return p; } return pubAuto(ini); }
 S.ct = { nombre: '', dni: '', mail: '', bonos: false };
 /* Datos fijos de la empresa para el contrato (completar DNI, domicilio y partida) */
 const REP = { nombre: 'María Consuelo Alarcón Villaverde', dni: '06312992', dom: 'Cl. Pucala 120, Dpto. 402, San Miguel, Lima', partida: '' };
@@ -645,7 +647,7 @@ function pfHtml(c) {
   const ini = parseD(S.fecha), prop = parseD(S.pf.fecha);
   const pub = pubOf(ini);
   const fechaProp = prop ? fmtD(prop, true) : '[fecha]';
-  const c1 = ini ? new Date(ini.getTime() - 86400000) : null;
+  const c1 = ini ? new Date(Date.UTC(ini.getUTCFullYear(), ini.getUTCMonth() - (ini.getUTCDate() > 7 ? 0 : 1), 7)) : null;
   const c2 = c1 ? addM(c1, 1) : null, c3 = c1 ? addM(c1, 2) : null;
   const hrs = ini && prop ? Math.floor((ini - prop) / 86400000 / 7) : 0;
   const D = d => d ? fmtD(d, true) : '[fecha]';
@@ -659,7 +661,7 @@ function pfHtml(c) {
   const money = v => 'S/ ' + Math.round(v).toLocaleString('en-US');
   const unico = S.pf.pago === 'u';
   const total = unico ? S.pf.unico : S.pf.sep + 3 * S.pf.cuota;
-  const cuotas = [['Reserva de inscripción', money(S.pf.sep), H('Al confirmar {su} reserva')], ['Primera cuota', money(S.pf.cuota), D(c1)], ['Segunda cuota', money(S.pf.cuota), D(c2)], ['Tercera cuota', money(S.pf.cuota), D(c3)]]
+  const cuotas = [['Reserva de inscripción', money(S.pf.sep), H('Al confirmar {su} reserva')], ['Primera cuota', money(S.pf.cuota), 'Hasta el ' + D(c1)], ['Segunda cuota', money(S.pf.cuota), 'Hasta el ' + D(c2)], ['Tercera cuota', money(S.pf.cuota), 'Hasta el ' + D(c3)]]
     .map(r => `<tr><td>${r[0]}</td><td class="amt">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
   const filas = unico ? `<tr class="pf-unico"><td>Pago total</td><td class="amt">${money(total)}</td><td>${H('Al confirmar {su} reserva')}</td></tr>` : cuotas;
   const bonus = `Desde {su} reserva y hasta antes del inicio del programa, {U:cuenta|cuentas} con 1 hora semanal de mentoría individual, uno a uno. Son espacios adicionales a las ${hTxt} ${G ? 'grupales' : 'de mentoría personalizada'}.`;
@@ -767,7 +769,7 @@ function ctBuild(x) {
     cl('Qué no incluye', li(['La redacción del contenido: el texto es ' + dpa + ' en su totalidad' + (S.ct.bonos ? ', salvo el prólogo cuando lo solicite en el bono correspondiente' : '') + '.', 'La lectura, revisión o verificación del contenido del libro, de sus datos, afirmaciones o fuentes' + (S.ct.bonos ? ', salvo la revisión editorial del bono correspondiente' : '') + '.', 'Corrección de estilo profunda.', 'Garantía de ventas, posicionamiento o resultados económicos.', 'El registro de propiedad intelectual ante entidades nacionales.', 'La ejecución del marketing o la promoción del libro publicado' + (S.ct.bonos ? ' (la Ruta del autor publicado es una guía)' : '') + '.']) + P('LA EMPRESA no presta servicios editoriales, sino de consultoría y acompañamiento para guiar a ' + PA + ' en el proceso de escritura y publicación de su propio libro.')),
     cl('Reunión de bienvenida y accesos', P('Una vez confirmado el pago de la reserva, ambas partes coordinarán la fecha de la reunión de bienvenida, durante la cual LA EMPRESA proporcionará a ' + PA + ' acceso a la plataforma, le entregará sus credenciales y le explicará su funcionamiento.') + P('A partir de dicha reunión, ' + PA + ' podrá acceder a los beneficios previstos para el período anterior al inicio oficial del programa.')),
     cl('Compromiso ' + dpa, P(PA + ' se compromete a asistir a las sesiones, completar las tareas asignadas, trabajar en su libro entre sesiones y mantener comunicación activa con el equipo. El avance depende directamente de su nivel de involucramiento.') + blk.reqs),
-    cl('Inversión y forma de pago', P('La inversión total del programa y las condiciones de pago se detallan a continuación.') + blk.inv + blk.pay + P('Para confirmar su reserva, ' + PA + ' deberá enviar el comprobante de pago por WhatsApp al número <b>912 085 728</b>.')),
+    cl('Inversión y forma de pago', P('La inversión total del programa y las condiciones de pago se detallan a continuación.') + blk.inv + blk.pay + (S.pf.pago === 'u' ? '' : P('<b>Fecha máxima de pago.</b> El pago de las cuotas se realiza de forma mensual, y la <b>fecha máxima de pago es el día 7 de cada mes</b>. Esto significa que ' + PA + ' puede pagar antes de esa fecha, y hasta el día 7 inclusive.') + P('<b>Continuidad del servicio.</b> A partir del día 8, si la cuota del mes aún no ha sido cancelada, LA EMPRESA suspenderá temporalmente el acceso ' + dpa + ' a la plataforma web del programa y a las sesiones de mentoría.') + P('Las sesiones de mentoría correspondientes al período de suspensión <b>no son recuperables</b>: LA EMPRESA no las repondrá ni ampliará el plazo del programa por ese motivo.') + P('Una vez regularizado el pago, se restablece el acceso a la plataforma y la participación en las sesiones siguientes.')) + P('Para confirmar su reserva, ' + PA + ' deberá enviar el comprobante de pago por WhatsApp al número <b>912 085 728</b>.')),
   ];
   const B = [
     cl('Responsabilidad sobre el contenido', P(PA + ' es ' + g('el autor', 'la autora') + ' y ' + g('responsable', 'responsable') + ' del contenido de su libro, incluyendo la veracidad de la información, la originalidad de la obra, el respeto de los derechos de terceros, el uso adecuado de citas y fuentes, y el cumplimiento de las políticas de Amazon KDP.') + P('LA EMPRESA proporciona orientación metodológica y acompañamiento durante el proceso de escritura y publicación, pero no realiza una verificación integral de la exactitud, legalidad u originalidad del contenido. En consecuencia, ' + PA + ' asume las decisiones sobre el contenido que finalmente publique, sin perjuicio de las responsabilidades que legalmente correspondan a LA EMPRESA por los servicios que presta.')),
@@ -830,7 +832,10 @@ function paginate(doc) {
 /* ===== Interfaz ===== */
 function refresh() {
   const hp = document.getElementById('hint-pub');
-  if (hp) { const i0 = parseD(S.fecha), p0 = pubOf(i0); const dif = (S.pf.sem - 12) / 4; hp.textContent = i0 && p0 ? 'La fecha de publicación objetivo se calcula sola: 93 días' + (dif ? (dif > 0 ? ' más ' : ' menos ') + MES_W[Math.abs(dif)] : '') + ' después del inicio, para un programa de ' + S.pf.sem + ' semanas (del ' + fmtD(i0, true) + ' al ' + fmtD(p0, true) + ').' : ''; }
+  const fp = document.getElementById('f-pub');
+  if (fp && !S.pubManual) { const a = pubAuto(parseD(S.fecha)); fp.value = a ? a.toISOString().slice(0, 10) : ''; S.pubFecha = fp.value; }
+  if (hp && S.pubManual) { const i0 = parseD(S.fecha), p0 = pubOf(i0); hp.textContent = 'La fecha de publicación está fijada a mano' + (p0 ? ' (' + fmtD(p0, true) + ')' : '') + '. Borra el campo para que se calcule sola.'; }
+  else if (hp) { const i0 = parseD(S.fecha), p0 = pubOf(i0); const dif = (S.pf.sem - 12) / 4; hp.textContent = i0 && p0 ? 'La fecha de publicación objetivo se calcula sola: 93 días' + (dif ? (dif > 0 ? ' más ' : ' menos ') + MES_W[Math.abs(dif)] : '') + ' después del inicio, para un programa de ' + S.pf.sem + ' semanas (del ' + fmtD(i0, true) + ' al ' + fmtD(p0, true) + ').' : ''; }
   const pd = document.getElementById('pf-doc'); if (pd) pd.innerHTML = pfHtml();
   renderContrato();
   if (typeof wbDraw === 'function' && document.getElementById('wb-canvas')) { wbDraw(); tjDraw(); }
@@ -1018,6 +1023,10 @@ function tjCuota() {
   tjPatch(c, 632, 456, 1185, 580, 600, 1215, true);
   tjPatch(c, 690, 628, 1238, 684, 682, 1246);
   tjText(c, monto, 917, 520, 470, 178, 700, '#FFFFFF');
+  tjPatch(c, 640, 756, 1346, 798, 634, 1352);
+  tjPatch(c, 742, 813, 1215, 858, 728, 1228);
+  tjText(c, 'Nos encanta trabajar juntos.', 993, 776, 680, 44, 700, N, 'center', 'italic');
+  tjText(c, 'Sigamos haciéndolo.', 979, 834, 440, 50, 700, N, 'center', 'italic');
   tjText(c, (S.cu.est === 'vencio' ? 'Venció ' : 'Vence ') + dia, 958, 655, 525, 52, 700, N, 'center', 'italic');
 }
 function tjDraw() { tjBienvenida(); tjEncuentro(); tjCuota(); }
@@ -1060,7 +1069,7 @@ function tjInit() {
   document.getElementById('bv-dl').addEventListener('click', () => dl('bv-canvas', 'Bienvenida_' + ((S.nombre || '').trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'alumno') + '.png'));
   document.getElementById('en-dl').addEventListener('click', () => dl('en-canvas', 'Encuentro_de_bienvenida_' + S.en.fecha + '.png'));
   const cm = document.getElementById('cu-monto'), ce = document.getElementById('cu-est'), cf = document.getElementById('cu-fecha');
-  const hoy = new Date(); S.cu.fecha = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  const hoy = new Date(), d7 = new Date(hoy.getFullYear(), hoy.getMonth() + (hoy.getDate() > 7 ? 1 : 0), 7); S.cu.fecha = d7.getFullYear() + '-' + String(d7.getMonth() + 1).padStart(2, '0') + '-07';
   cm.value = S.cu.monto; ce.value = S.cu.est; cf.value = S.cu.fecha;
   cm.addEventListener('input', () => { S.cu.monto = cm.value; refresh(); });
   ce.addEventListener('change', () => { S.cu.est = ce.value; refresh(); });
@@ -1149,7 +1158,7 @@ function init() {
   sm.addEventListener('change', () => { S.pf.modo = sm.value; S.pf.horas = sm.value === 'i' ? 12 : 50; sh.value = String(S.pf.horas); refresh(); });
   document.getElementById('pf-print').addEventListener('click', () => window.print());
   const bind = (id, key, ev) => { const el = document.getElementById(id); el.addEventListener(ev, () => { S[key] = el.value; refresh(); }); };
-  bind('f-nombre', 'nombre', 'input'); bind('f-fecha', 'fecha', 'input'); bind('f-arq', 'arq', 'change');
+  bind('f-nombre', 'nombre', 'input'); bind('f-fecha', 'fecha', 'input'); { const fp = document.getElementById('f-pub'); fp.addEventListener('input', () => { S.pubManual = !!fp.value; S.pubFecha = fp.value; refresh(); }); } bind('f-arq', 'arq', 'change');
   document.querySelectorAll('input[name=sexo],input[name=trato],input[name=saludo]').forEach(r => r.addEventListener('change', () => { S[r.name] = r.value; refresh(); }));
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
   document.addEventListener('click', e => {
