@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://arquitectasdeautores.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://arquitectasdeautores.com/</loc></url>
+  <url><loc>https://arquitectasdeautores.com/como-escribir-un-libro/</loc></url>
+  <url><loc>https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/</loc></url>
+  <url><loc>https://arquitectasdeautores.com/tipos-de-libros/</loc></url>
+  <url><loc>https://arquitectasdeautores.com/asesoria-para-escribir-un-libro/</loc></url>
+  <url><loc>https://arquitectasdeautores.com/como-publicar-un-libro-en-peru/</loc></url>
+</urlset>
