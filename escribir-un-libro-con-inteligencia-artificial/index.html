@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cómo escribir un libro con ayuda de la inteligencia artificial | Arquitectas de Autores Publicados</title>
+<meta content="Descubre cómo utilizar la inteligencia artificial para construir tu libro sin renunciar a tu voz, creatividad, criterio ni autonomía como autor." name="description"/>
+<style>
+:root{--navy:#102c43;--gold:#b8914d;--cream:#f4f1eb;--ink:#172b3b;--muted:#53616b;--line:#e5e2dc;--font-display:Georgia,serif;--font-body:Montserrat,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:#fff;color:var(--ink);font:15px/1.7 var(--font-body);-webkit-font-smoothing:antialiased}a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-.015em;line-height:1.24;margin:0;color:var(--navy)}p{margin:0}h1{font-size:clamp(30px,2.65vw,38px)}h2{font-size:26px}h3{font-size:20px}
+/* Cabecera de la V37, sin cambios de identidad. */
+.shell{max-width:1160px;margin:auto;padding:0 28px}.sitehead{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e2dc}.navrow{min-height:70px;display:flex;align-items:center;gap:24px;justify-content:space-between}.brand{text-decoration:none;flex-shrink:0;color:var(--navy);overflow:visible;padding-right:4px}.brand b{display:block;font:400 25px/1.12 Georgia,serif;letter-spacing:.025em;overflow:visible}.brand small{display:block;font:500 9px/1.5 var(--font-body);letter-spacing:.14em}.navlinks{display:flex;align-items:center;gap:19px;margin-left:auto}.navlinks a{font-size:13px;text-decoration:none;white-space:nowrap}.navlinks a:hover{color:#94671e}.menu,.navlinks .mobile-cta{display:none}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;background:var(--navy);color:white;border:1px solid var(--navy);border-radius:5px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.35;text-align:center}.button:hover{filter:brightness(.94)}
+/* Misma anchura que la portada principal; fotografía de menor altura. */
+.page{padding:0 0 48px}.page>.shell{max-width:none;padding:0}.breadcrumbs{max-width:1160px;margin:0 auto;padding:15px 28px 0;font-size:11px;color:var(--muted)}.breadcrumbs a{text-decoration:none}.breadcrumbs a:hover{text-decoration:underline}.hero{max-width:1190px;margin:12px auto 0}.hero-media{position:relative;overflow:hidden;border-radius:8px 8px 0 0;background:#fff}.hero-media img{width:100%;height:clamp(210px,23vw,320px);object-fit:cover;object-position:center 25%}.hero-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 58%,rgba(255,255,255,.12) 73%,rgba(255,255,255,.72) 91%,#fff 100%)}.hero-copy{padding:32px 20px 0;text-align:center;max-width:1000px;margin:0 auto}.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#896524;font-weight:600;margin-bottom:10px}.hero-copy h1{font-size:clamp(34px,3.4vw,46px);font-weight:400;margin:0 0 11px}.hero-copy .dek{font-size:15px;color:var(--muted);max-width:650px;margin:auto;line-height:1.65}
+/* Artículo continuo, sin paneles ni encabezados en negrita. */
+.article-wrap{padding:22px 24px 0}.article{max-width:760px;margin:auto}.byline{font-size:12px;color:var(--muted);margin:0 0 25px;text-align:center}.article p{font-size:15px;line-height:1.78;margin:0 0 15px}.article strong{font-weight:600;color:var(--navy)}.section{padding:15px 0 7px}.section h2{margin:0 0 13px}.note-line{width:46px;height:1px;background:var(--gold);margin:5px 0 17px}.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:15px}.steps li{padding:0 0 4px 15px;border-left:1px solid #d5be94}.steps .step-number{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#896524;font-weight:600;display:block;margin-bottom:4px}.steps h3{font:600 15px/1.5 var(--font-body);letter-spacing:0;margin:0 0 4px}.steps p{margin:0;color:var(--muted)}.pullquote{margin:24px 0;padding:20px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.pullquote p{font:400 23px/1.4 var(--font-display);color:#896524;margin:0}.minicta{text-align:center;color:var(--navy)}.faq{margin-top:10px}.faq details{padding:13px 0;border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;list-style:none;font-weight:500;color:var(--navy);font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:14px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';font-size:20px;color:#896524;line-height:1}.faq details[open] summary::after{content:'−'}.faq details p{margin:10px 0 0;color:var(--muted)}.end-cta{margin-top:33px;background:var(--cream);padding:27px 24px;text-align:center;border-radius:6px}.end-cta h2{font-size:26px;margin:0 0 10px}.end-cta p{margin:0 auto 17px;max-width:600px;color:var(--muted)}.footer{background:var(--navy);color:#e9edf0;padding:24px 0;font-size:12px}.footer .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer a{color:#fff}
+@media(max-width:1360px){.hero{margin-inline:24px}}
+@media(max-width:1050px){.navrow{gap:12px}.navlinks{gap:12px}.navrow>.button{display:none}.navlinks .mobile-cta{display:block}}
+@media(min-width:761px) and (max-width:900px){.navlinks a{font-size:12px}.navlinks{gap:9px}}
+@media(max-width:760px){.shell{padding-inline:18px}.navrow{min-height:64px;gap:8px;flex-wrap:wrap}.sitehead .brand b{font-size:21px}.sitehead .brand small{font-size:8px}.menu{display:block;margin-left:auto;background:#fff;border:1px solid #d0c7b8;border-radius:4px;padding:7px 12px;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}.navlinks{display:none;width:100%;margin:0;padding-bottom:8px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex;max-height:65dvh;overflow-y:auto;gap:0}.navlinks a{font-size:14px;padding:10px 0;min-height:44px;width:100%;display:flex;align-items:center}.button{font-size:14px;min-height:44px}.breadcrumbs{padding:12px 18px 0;font-size:11px}.hero{margin:12px 12px 0}.hero-media img{height:auto;aspect-ratio:3/1;object-fit:contain}.hero-overlay{background:linear-gradient(to bottom,transparent 65%,#ffffff33 80%,#fff 100%)}.hero-copy{padding:29px 16px 0}.hero-copy h1{font-size:clamp(30px,8vw,35px);line-height:1.17}.hero-copy .dek{font-size:14px}.article-wrap{padding:19px 20px 0}.article p{font-size:15px;line-height:1.73}.byline{font-size:11px;margin-bottom:20px}.section{padding:12px 0 6px}.section h2,.end-cta h2{font-size:23px}.steps{gap:13px}.pullquote p{font-size:21px}.end-cta{padding:23px 17px;margin-top:28px}.page{padding-bottom:32px}}
+@media(max-width:360px){.shell{padding-inline:14px}.hero{margin-inline:8px}.sitehead .brand b{font-size:19px}.sitehead .brand small{font-size:7px}.article-wrap{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(min-width:761px){.hero{width:min(1190px,calc(100% - 48px));max-width:1190px;margin-inline:auto;}}
+
+/* Geometría compartida del banner — referencia modelo V8. */
+.hero{width:min(1190px,calc(100% - 48px));max-width:1190px;margin:12px auto 0;}
+.hero-media{width:100%;height:clamp(210px,23vw,320px);border-radius:8px 8px 0 0;overflow:hidden;}
+.hero-media img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 25%;}
+@media(max-width:760px){
+ .hero{width:calc(100% - 24px);margin:12px auto 0;}
+ .hero-media{height:auto;aspect-ratio:3/1;}
+ .hero-media img{height:100%;object-fit:contain;}
+}
+@media(max-width:360px){.hero{width:calc(100% - 16px);}}
+
+.breadcrumbs{padding-top:12px;}
+
+/* V10: ruta sobre el banner y fotografía completa en su relación original 3:1. */
+.breadcrumbs{height:34px;padding-top:15px;line-height:19px;box-sizing:border-box;}
+.hero-media{height:auto;aspect-ratio:3/1;}
+.hero-media img{height:100%;object-fit:contain;object-position:center top;}
+@media(max-width:760px){.breadcrumbs{height:31px;padding-top:12px;}}
+@media(max-width:360px){.breadcrumbs{height:50px;}}
+
+/* V11: aligerar solo el texto de lectura, sin modificar la jerarquía. */
+.hero-copy .dek,.article p:not(.pullquote p),.byline{font-weight:350;}
+
+/* Integración editorial de los textos aprobados. Se conserva la plantilla V12. */
+.article h2{scroll-margin-top:8px;margin:26px 0 13px;}.article h3{font-size:20px;margin:21px 0 9px;}.article ul,.article ol{font-size:15px;font-weight:350;line-height:1.72;margin:0 0 16px;padding-left:23px;}.article li{padding-left:3px;margin:0 0 5px;}.article li::marker{color:#896524;}.article .sources{font-size:13px;line-height:1.65;overflow-wrap:anywhere;}.article a:not(.button){color:#102c43;text-decoration-color:#b8914d;}.article .contents{margin:18px 0 25px;padding:13px 0;border-block:1px solid var(--line);}.article .contents h2{font:500 14px/1.5 var(--font-body);margin:0 0 8px;}.article .contents ul{font-size:13px;margin:0;display:grid;gap:3px;padding-left:20px;}.article .related{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);}.article .related ul{font-size:14px;}.article .related h2{font-size:23px;}.table-scroll{overflow-x:auto;margin:15px 0 22px;}.table-scroll table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;min-width:410px;}.table-scroll th,.table-scroll td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px;}.table-scroll th{font-weight:500;background:var(--cream);}.table-scroll td{font-weight:350;}.article .faq summary{font-weight:500;}.article .faq details p{margin:10px 0;}.breadcrumbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:760px){.article h2{font-size:23px;}.article h3{font-size:19px;}.article ul,.article ol{line-height:1.73;}.article .contents ul{font-size:14px;}.table-scroll table{font-size:13px;}}
+
+/* V48 · Ajustes visuales conservados */
+#programas,#estandares,#nosotras,#contacto,#inscripcion{scroll-margin-top:92px}
+#nosotras .two{grid-template-columns:minmax(350px,.94fr) 1.06fr;gap:18px;align-items:center}
+#nosotras .teamphoto{max-height:390px;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.96) contrast(1.01) brightness(.99)}
+#programas .team-v7 img{filter:saturate(.96) contrast(1.01) brightness(.99)}
+#programas .team-v7 img,#nosotras .teamphoto{box-shadow:0 8px 24px rgba(16,34,49,.06)}
+#preguntas .faq{margin-top:8px}
+#preguntas .faq details{padding:8px 0}
+#preguntas .faq summary{font-size:13px;font-weight:500;line-height:1.35}
+#preguntas .faq details p{padding-top:8px;font-size:13px;line-height:1.55}
+
+@media(max-width:760px){#nosotras .two{grid-template-columns:1fr;gap:18px}#nosotras .teamphoto{max-height:none;height:auto}}
+
+/* V49 — cabecera común de las seis páginas */
+.sitehead{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e5e2dc;overflow:visible}
+.sitehead .navrow{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%;max-width:1160px;min-height:70px;margin:0 auto;padding:0 28px;gap:clamp(16px,1.5vw,24px);line-height:1.4;overflow:visible}
+.sitehead .brand{flex:0 0 auto;padding:0;color:#102c43;text-decoration:none}
+.sitehead .brand b{font:400 25px/1.12 Georgia,serif;letter-spacing:.025em;white-space:nowrap}
+.sitehead .brand small{font:500 9px/1.5 Montserrat,Arial,sans-serif;letter-spacing:.14em}
+.sitehead .navlinks{display:flex;align-items:center;flex:0 0 auto;flex-direction:row;gap:clamp(13px,1.25vw,20px);width:auto;margin:0 0 0 auto;padding:0;overflow:visible;max-height:none}
+.sitehead .navlinks>a:not(.mobile-cta),.sitehead .nav-dropdown>summary{display:flex;align-items:center;gap:7px;position:relative;min-height:44px;width:auto;padding:0;color:#102c43;font:400 13px/1.4 Montserrat,Arial,sans-serif;white-space:nowrap;text-decoration:none;border:0;background:transparent}
+.sitehead .navlinks>a:not(.mobile-cta)::after,.sitehead .nav-dropdown>summary::before{content:'';position:absolute;height:1px;bottom:6px;left:0;right:0;background:#b8914d;transform:scaleX(0);transform-origin:left;transition:transform .16s ease}
+.sitehead .navlinks>a:not(.mobile-cta):hover::after,.sitehead .navlinks>a:not(.mobile-cta):focus-visible::after,.sitehead .nav-dropdown>summary:hover::before,.sitehead .nav-dropdown[open]>summary::before{transform:scaleX(1)}
+.sitehead .navlinks>a:not(.mobile-cta):hover,.sitehead .nav-dropdown>summary:hover{color:#896524}
+.sitehead .navrow>.button,.sitehead .navlinks>.mobile-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;width:auto;padding:12px 17px;border:1px solid #102c43;border-radius:5px;background:#102c43;color:white;font:600 13px/1.35 Montserrat,Arial,sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+.sitehead .navlinks>.mobile-cta,.sitehead .menu{display:none}
+.sitehead .nav-dropdown{position:relative;margin:0;padding:0;border:0;background:none}
+.sitehead .nav-dropdown>summary{list-style:none;cursor:pointer}
+.sitehead .nav-dropdown>summary::-webkit-details-marker{display:none}
+.sitehead .nav-dropdown>summary::after{content:'';width:6px;height:6px;border-right:1.3px solid #896524;border-bottom:1.3px solid #896524;transform:translateY(-2px) rotate(45deg);transition:transform .16s ease}
+.sitehead .nav-dropdown[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.sitehead .dropdown-menu{position:absolute;top:calc(100% + 7px);right:-12px;left:auto;width:314px;min-width:0;max-width:calc(100vw - 36px);padding:6px 14px;background:#fff;border:1px solid #e5e0d7;border-top:2px solid #b8914d;border-radius:7px;box-shadow:0 10px 28px rgba(16,44,67,.10)}
+.sitehead .dropdown-menu>a{display:flex;align-items:center;min-height:44px;width:100%;padding:11px 3px;margin:0;color:#102c43;font:400 13px/1.48 Montserrat,Arial,sans-serif;white-space:normal;text-decoration:none;border-radius:0;background:transparent;transition:color .15s ease}
+.sitehead .dropdown-menu>a+a{border-top:1px solid #eeeae2;margin:0}
+.sitehead .dropdown-menu>a:hover,.sitehead .dropdown-menu>a:focus-visible{color:#896524;background:#faf8f3}
+@media(max-width:1070px){
+ .sitehead .navrow{min-height:64px;gap:12px;padding-inline:20px}
+ .sitehead .brand b{font-size:23px}
+ .sitehead .brand small{font-size:8px}
+ .sitehead .navrow>.button{display:none}
+ .sitehead .menu{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-left:auto;min-height:44px;padding:9px 13px;border:1px solid #ded9d0;border-radius:5px;background:#fff;color:#102c43;font:400 13px/1.4 Montserrat,Arial,sans-serif;cursor:pointer}
+ .sitehead .menu-icon{position:relative;display:block;width:16px;height:12px;border-block:1px solid currentColor}
+ .sitehead .menu-icon::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid currentColor;transform:translateY(-50%)}
+ .sitehead .menu[aria-expanded=true] .menu-icon{border:0}
+ .sitehead .menu[aria-expanded=true] .menu-icon::before,.sitehead .menu[aria-expanded=true] .menu-icon::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid currentColor;transform:rotate(45deg)}
+ .sitehead .menu[aria-expanded=true] .menu-icon::after{transform:rotate(-45deg)}
+ .sitehead .navlinks{display:none;position:absolute;top:100%;left:0;right:0;width:auto;margin:0;padding:8px 20px 18px;flex-direction:column;align-items:stretch;gap:0;background:white;border-bottom:1px solid #e5e2dc;box-shadow:0 10px 24px rgba(16,44,67,.08);max-height:calc(100dvh - 65px);overflow-y:auto;overscroll-behavior:contain}
+ .sitehead .navlinks.open{display:flex;max-height:calc(100dvh - 65px);gap:0;padding:8px 20px 18px;overflow-y:auto}
+ .sitehead .navlinks>a:not(.mobile-cta),.sitehead .nav-dropdown>summary{width:100%;min-height:46px;font-size:14px;padding:10px 2px;white-space:normal;border-bottom:1px solid #eeeae2}
+ .sitehead .navlinks>a:not(.mobile-cta)::after,.sitehead .nav-dropdown>summary::before{display:none}
+ .sitehead .nav-dropdown{width:100%}
+ .sitehead .nav-dropdown>summary{justify-content:space-between}
+ .sitehead .dropdown-menu{position:static;width:auto;max-width:none;padding:0 0 2px 14px;border:0;border-left:1px solid #d9c5a0;margin:6px 0 8px 3px;box-shadow:none;border-radius:0}
+ .sitehead .dropdown-menu>a{font-size:13px;padding:10px 4px;min-height:44px}
+ .sitehead .navlinks>.mobile-cta{display:flex;min-height:46px;margin-top:14px;width:100%;font-size:14px}
+}
+@media(max-width:360px){.sitehead .navrow{padding-inline:14px}.sitehead .brand b{font-size:20px}.sitehead .brand small{font-size:7.5px}.sitehead .menu{padding-inline:10px}.sitehead .navlinks,.sitehead .navlinks.open{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.sitehead *{transition:none!important}}
+/* Evita sumar el margen anterior al desplazamiento de la cabecera. */
+html{scroll-padding-top:76px}
+#programas{scroll-margin-top:0}
+@media(max-width:1070px){html{scroll-padding-top:70px}}
+
+/* V57 — Jerarquía del encabezado editorial, sin alterar el cuerpo del artículo. */
+.hero-copy .kicker{font-size:17px;line-height:1.5;margin-bottom:14px;}
+.hero-copy h1{font-size:clamp(42px,4.5vw,60px);line-height:1.16;font-weight:400;}
+@media(max-width:760px){.hero-copy .kicker{font-size:15px;line-height:1.5;}.hero-copy h1{font-size:clamp(34px,9.5vw,43px);line-height:1.17;}}
+
+/* V61 · Ritmo editorial de las guías */
+.hero-copy h1{line-height:1.08}
+.hero-copy .kicker{line-height:1.3}
+.hero-copy .dek{line-height:1.53}
+.article p{line-height:1.71;margin-bottom:20px}
+.article h2{line-height:1.15;margin-top:32px;margin-bottom:10px}
+.article h3{line-height:1.17;margin-top:26px;margin-bottom:7px}
+.article ul,.article ol{line-height:1.65;margin-bottom:20px}
+.article li{margin-bottom:4px}
+.article .sources{line-height:1.58}
+.article .contents h2{margin-top:0;margin-bottom:8px;line-height:1.35}
+.article .contents ul{margin-bottom:0}
+.article .end-cta h2{margin-top:0;margin-bottom:10px}
+.article .end-cta p{margin:0 auto 17px}
+.article .faq details p{margin:10px 0;line-height:1.71}
+.article .related h2{margin-top:0}
+@media(max-width:760px){
+ .hero-copy h1{line-height:1.11}.hero-copy .kicker{line-height:1.35}.hero-copy .dek{line-height:1.57}
+ .article p{line-height:1.69;margin-bottom:19px}
+ .article h2{line-height:1.18;margin-top:30px;margin-bottom:10px}
+ .article h3{line-height:1.2;margin-top:24px;margin-bottom:7px}
+ .article ul,.article ol{line-height:1.69;margin-bottom:19px}
+ .article .contents h2,.article .end-cta h2,.article .related h2{margin-top:0}
+ .article .contents ul{margin-bottom:0}.article .end-cta p{margin:0 auto 17px}
+}
+
+/* Crédito de creación del sitio */
+.footer .footer-credits{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px}.footer .site-credit{font-size:12px;color:inherit}@media(max-width:760px){.footer .footer-credits{flex-direction:column;align-items:flex-start;gap:6px}}
+
+</style><meta content="index,follow,max-image-preview:large" name="robots"/><link href="https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/" rel="canonical"/><link href="https://arquitectasdeautores.com/favicon.ico" rel="icon"/><meta content="article" property="og:type"/><meta content="Arquitectas de Autores Publicados" property="og:site_name"/><meta content="Cómo escribir un libro con ayuda de la inteligencia artificial" property="og:title"/><meta content="Descubre cómo utilizar la inteligencia artificial para construir tu libro sin renunciar a tu voz, creatividad, criterio ni autonomía como autor." property="og:description"/><meta content="https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/" property="og:url"/><meta content="https://arquitectasdeautores.com/arquitectas-social.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="Cómo escribir un libro con ayuda de la inteligencia artificial" name="twitter:title"/><meta content="Descubre cómo utilizar la inteligencia artificial para construir tu libro sin renunciar a tu voz, creatividad, criterio ni autonomía como autor." name="twitter:description"/><meta content="https://arquitectasdeautores.com/arquitectas-social.jpg" name="twitter:image"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/#page","url":"https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/","name":"Cómo escribir un libro con ayuda de la inteligencia artificial","description":"Descubre cómo utilizar la inteligencia artificial para construir tu libro sin renunciar a tu voz, creatividad, criterio ni autonomía como autor.","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Arquitectas de Autores Publicados","url":"https://arquitectasdeautores.com/"},"publisher":{"@type":"Organization","name":"Arquitectas de Autores Publicados","url":"https://arquitectasdeautores.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://arquitectasdeautores.com/"},{"@type":"ListItem","position":2,"name":"Cómo escribir un libro con ayuda de la inteligencia artificial","item":"https://arquitectasdeautores.com/escribir-un-libro-con-inteligencia-artificial/"}]}]}</script><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@350;400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@350;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<meta name="web-version" content="V58">
+</head>
+<body>
+<header class="sitehead"><div class="shell navrow"><a class="brand" data-local="" href="../"><b>ARQUITECTAS<small>DE AUTORES PUBLICADOS</small></b></a><button aria-controls="navlinks" aria-expanded="false" class="menu" id="menu-toggle" type="button"><span aria-hidden="true" class="menu-icon"></span>Menú</button><nav aria-label="Navegación principal" class="navlinks" id="navlinks"><a data-local="" href="../">Inicio</a><a data-local="" href="../#nosotras">Nosotras</a><a data-local="" href="../asesoria-para-escribir-un-libro/">Metodología</a><a data-local="" href="../tipos-de-libros/">Tu libro</a><details class="nav-dropdown"><summary>Recursos</summary><div class="dropdown-menu"><a data-local="" href="../como-escribir-un-libro/">Cómo escribir tu primer libro</a><a data-local="" href="../escribir-un-libro-con-inteligencia-artificial/">Cómo escribir un libro con ayuda de la inteligencia artificial</a><a data-local="" href="../como-publicar-un-libro-en-peru/">Cómo publicar un libro en Perú</a></div></details><a data-local="" href="../#contacto">Contacto</a><a class="mobile-cta" data-local="" href="../#inscripcion">Quiero escribir mi libro</a></nav><a class="button" data-local="" href="../#inscripcion">Quiero escribir mi libro</a></div></header>
+<main class="page">
+<div class="shell">
+<div class="breadcrumbs"><a data-local="" href="../">Inicio</a> · <a data-local="" href="../tipos-de-libros/">Tipos de libros</a> · <span>Cómo escribir un libro con ayuda de la inteligencia artificial</span></div>
+<section aria-labelledby="page-title" class="hero">
+<div class="hero-media">
+<img alt="Biblioteca cálida con butaca azul, libro y logo de Arquitectas de Autores Publicados." fetchpriority="high" height="320" src="../recursos-v28/banner-panoramico.webp" width="960"/>
+<div aria-hidden="true" class="hero-overlay"></div>
+</div>
+<div class="hero-copy">
+<div class="kicker">La nueva era editorial</div>
+<h1 id="page-title">Cómo escribir un libro con ayuda de la inteligencia artificial</h1>
+<p class="dek">Aprovecha la tecnología sin renunciar a tu voz, tu creatividad ni tu autonomía.</p>
+</div>
+</section>
+<div class="article-wrap">
+<article class="article"><div class="byline">Por Arquitectas de Autores Publicados · Guía para futuros autores</div><p>La inteligencia artificial redacta en segundos, pero si le pides un párrafo para tu libro sin que conozca para qué escribes, a quién te diriges, qué has vivido y aprendido, qué sostienes sobre el tema y cómo lo expresas, te entregará un texto que bien podría llevar la firma de cualquiera. Eso no le resta valor: la tecnología ha puesto en nuestras manos una herramienta de enorme alcance, presente en casi todos los ámbitos. Usarla con honestidad consiste en recurrir a ella para <strong>complementar nuestras capacidades, identificar errores y corregirlos, sin que reemplace nuestro criterio</strong>, porque por cada página respondemos nosotros. Empleada así, puede ayudarnos a escribir un libro que siga siendo nuestro. En Arquitectas de Autores Publicados enseñamos a hacerlo de esa manera.</p>
+<nav aria-label="Contenido de la página" class="contents"><h2>En esta página</h2><ul><li><a href="#en-que-puede-ayudarte">¿En qué puede ayudarte?</a></li><li><a href="#lo-que-debes-controlar">Lo que debes controlar</a></li><li><a href="#seguiras-siendo-el-autor">¿Seguirás siendo el autor?</a></li></ul></nav>
+<h2 id="en-que-puede-ayudarte">¿En qué puede ayudarte?</h2>
+<p>En todo</p>
+<h3 id="organizar-lo-que-sabes-y-has-vivido">Organizar lo que sabes y has vivido</h3>
+<p>Entrégale a la inteligencia artificial tus apuntes, compártele tus ideas y pídele que te ayude a profundizar en ellas.</p>
+<p>La herramienta ofrece su mayor valor cuando, además de ordenar el material, <strong>te formula preguntas sobre él</strong>. Guiada por una metodología rigurosa, no se conforma con la primera respuesta: repregunta, pide precisiones y te invita a reflexionar sobre aquello que quizá habías mencionado de paso, de modo que cada respuesta da pie a una pregunta más certera. En ese diálogo puedes mirar tu propia historia desde otro ángulo, advertir vínculos entre episodios que parecían aislados y reconocer el sentido de decisiones que nunca habías examinado. Nada de esto lo inventa la inteligencia artificial: <strong>son vivencias y conocimientos tuyos</strong>.</p>
+<h3 id="dar-estructura-a-tu-libro">Dar estructura a tu libro</h3>
+<p>El orden en que aprendiste o viviste algo no siempre es el mejor para contarlo. Pídele que asuma el papel de editor y que, a partir de todo lo que le has compartido, proponga por dónde empezar, cómo distribuir el contenido y cómo cerrar. Una buena estructura aprovecha tus conocimientos y los dispone de modo que cada idea prepare la siguiente, para que tu lector los comprenda y asimile con facilidad. <strong>Solicita también las razones de la propuesta</strong>: así podrás discutirla y decidir.</p>
+<h3 id="investigar-y-sustentar">Investigar y sustentar</h3>
+<p>La inteligencia artificial acorta el camino entre una idea y su respaldo. Puede indicarte <strong>qué tipo de sustento pide cada afirmación</strong> (un dato, un estudio, una norma o un testimonio), proponerte términos y lugares de búsqueda y mostrarte posturas distintas de la tuya. Si le entregas los documentos que has reunido, localiza los pasajes pertinentes, los compara y los relaciona con cada parte de tu libro. Y si escribes una historia, te orienta para averiguar cómo se vivía, se hablaba o se trabajaba en la época y el lugar donde transcurre.</p>
+<h3 id="desarrollar-tu-creatividad">Desarrollar tu creatividad</h3>
+<p><strong>Desconfía de sus primeras propuestas</strong>: suelen ser las más previsibles. Cuéntale una escena y pregúntale qué esperaría un lector que ocurra después; así sabrás qué evitar para sorprenderlo. Pídele también que rebata tu idea como lo haría un lector escéptico, o que narre la escena desde otro personaje. Aunque descartes lo que proponga, te llevará a revisar decisiones que dabas por definitivas.</p>
+<h3 id="mejorar-tus-textos">Mejorar tus textos</h3>
+<p>Pídele que <strong>señale problemas sin reescribir</strong>: «Marca las frases ambiguas y explica por qué, sin corregirlas». Cuando reescribe, tiende a uniformar la voz, y la tuya se diluye. Para comprobar si una página transmite lo que quieres, pídele que resuma en dos líneas lo que entendió. Si el resumen no coincide con tu intención, la idea principal todavía no está bien desarrollada o bien definida.</p>
+<h3 id="revisar-la-coherencia-del-texto">Revisar la coherencia del texto</h3>
+<p>Un texto pierde coherencia cuando se contradice o no cumple lo que anunció. Como se escribe en distintos momentos, su autor no siempre lo advierte. Entrégaselo a la inteligencia artificial y pídele que identifique los datos que no concuerdan, como una edad que no corresponde a las fechas, y las fallas de fondo: una promesa del comienzo que queda sin cumplir, una idea que niega otra anterior o un personaje que sabe algo antes de haberlo descubierto. Pídele también que <strong>indique dónde encontró cada problema</strong>, para que lo verifiques, porque puede equivocarse.</p>
+<h3 id="corregir-la-ortografia-y-el-estilo">Corregir la ortografía y el estilo</h3>
+<p><strong>Esta corrección va al final</strong>, cuando el contenido ya no vaya a cambiar. Pídele que revise la ortografía y la puntuación, que marque repeticiones, muletillas y oraciones demasiado largas, y que explique cada cambio. Decide sobre cada uno, porque la herramienta puede tomar por errores expresiones propias de tu país o de tu manera de hablar.</p>
+<h2 id="lo-que-debes-controlar">Lo que debes controlar</h2>
+<p>La inteligencia artificial <strong>puede presentar información falsa de forma convincente</strong>: inventar referencias, alterar hechos, atribuir ideas a quien no corresponde o añadir elementos ajenos a tu obra.</p>
+<p>Preguntarle «¿es cierto?» no basta: ella puede confirmar su propio error. <strong>Busca la fuente original</strong> y confirma que dice lo que le atribuye.</p>
+<p>Suele además darte la razón y elogiar lo que le muestras. Para obtener un juicio útil, pídele que <strong>señale las debilidades del texto</strong> y lo que objetaría un lector exigente.</p>
+<p>En conversaciones largas puede perder el hilo: olvida decisiones ya tomadas o altera datos que habías fijado. <strong>Lleva aparte un registro de lo acordado</strong> y vuelve a dárselo cuando haga falta.</p>
+<p>También puede entregarte frases muy cercanas a las de otro autor sin advertírtelo. Por eso, no copies sus textos tal cual: escribe con tus palabras lo que te proponga.</p>
+<p>Cuida también lo que le entregas a la inteligencia artificial. Antes de compartir testimonios o información de otras personas, elimina no solo sus nombres, sino también <strong>cualquier dato que permita identificarlas</strong>, como direcciones, teléfonos, documentos de identidad, lugares de trabajo o circunstancias personales. Recuerda que proteger su identidad no sustituye la autorización que corresponda para utilizar o publicar sus testimonios.</p>
+<p>Por otro lado, algunas herramientas de inteligencia artificial pueden utilizar las conversaciones, los textos y los archivos que compartes para entrenar y mejorar sus modelos. Si estás trabajando con una obra inédita y no deseas que tu contenido se utilice con ese propósito, <strong>revisa la configuración de privacidad de la herramienta</strong> y desactiva la opción correspondiente.</p>
+<p>En ChatGPT, puedes hacerlo ingresando a <strong>Configuración → Controles de datos → Mejorar el modelo para todos</strong> y desactivando esta opción. Podrás seguir trabajando normalmente con tus conversaciones, archivos y proyectos.</p>
+<p>Ten presente que esta medida impide que tus nuevas conversaciones se utilicen para el entrenamiento ordinario de los modelos, pero <strong>no garantiza una confidencialidad absoluta</strong> ni tiene efecto retroactivo sobre el contenido que ya se haya utilizado con ese fin.</p>
+<p>Si decides enviar comentarios sobre una respuesta mediante los botones de valoración, OpenAI advierte que la conversación asociada podría utilizarse para mejorar sus modelos, incluso si has desactivado el entrenamiento.</p>
+<h2 id="seguiras-siendo-el-autor">¿Seguirás siendo el autor?</h2>
+<p>Sí, siempre que la inteligencia artificial esté al servicio de tu proceso creativo y <strong>no lo sustituya</strong>.</p>
+<p>Ser autor no significa necesariamente escribir cada palabra sin ayuda. Significa ser quien concibe la obra, aporta su conocimiento, sus experiencias, su imaginación y su particular manera de entender el mundo. Significa también <strong>tomar las decisiones creativas que dan forma al libro</strong> y asumir la responsabilidad sobre su contenido.</p>
+<p>La inteligencia artificial puede ayudarte a organizar tus ideas, estructurar los capítulos, explorar diferentes formas de expresar lo que quieres transmitir, enriquecer tu narrativa y mejorar la calidad de tu escritura. Pero <strong>eres tú quien debe dirigir ese proceso</strong>.</p>
+<p>Para preservar tu autoría, es fundamental que:</p>
+<ul>
+<li>El contenido refleje tus conocimientos, experiencias, ideas o universo creativo.</li>
+<li>Participes activamente en la construcción y el desarrollo de la obra.</li>
+<li>Tomes las decisiones sobre qué incorporar, modificar o descartar.</li>
+<li>Revises críticamente las propuestas de la inteligencia artificial, en lugar de aceptarlas automáticamente.</li>
+<li>Verifiques la información y asumas la responsabilidad sobre lo que publicas.</li>
+<li>Puedas explicar cómo se construyó tu libro y cuál fue tu aporte creativo.</li>
+</ul>
+<p>También existe una dimensión legal que debes conocer. En el Perú, la legislación sobre derechos de autor reconoce como autor a la persona natural que realiza la creación intelectual. Por tanto, encargarle a una inteligencia artificial que genere un libro y limitarte a aprobar el resultado no garantiza que puedas reclamar derechos de autor sobre ese contenido. La protección está vinculada a <strong>tu contribución creativa humana y original</strong>.</p>
+<p>Al publicar en Amazon KDP, distingue el <strong>contenido generado por IA</strong>, que debe declararse, del <strong>contenido asistido por IA</strong>, cuya declaración no se exige según las pautas de la plataforma.</p>
+<p>Hay una diferencia fundamental entre <strong>utilizar la inteligencia artificial para escribir tu libro</strong> y pedirle que escriba un libro por ti.</p>
+<p>En el primer caso, la tecnología potencia tus capacidades creativas. En el segundo, delegas precisamente aquello que te convierte en autor: la creación de la obra.</p>
+<p>La inteligencia artificial puede ayudarte a encontrar la mejor manera de contar lo que tienes que decir, pero lo que tienes que decir, la mirada desde la que lo cuentas y las decisiones que dan forma a tu obra <strong>deben seguir siendo tuyas</strong>.</p>
+<p>Ese es el sentido de escribir un libro con apoyo de la IA: que la tecnología amplíe tus posibilidades sin reemplazar tu voz, tu pensamiento ni tu esencia. En nuestro programa La Incubadora —El poder de tu primer libro— <strong>escribirás tu propio libro con ayuda de la inteligencia artificial</strong>; no lo escribirá ella por ti.</p>
+<p>Conoce <a data-local="" href="../asesoria-para-escribir-un-libro/#como-afrontamos-tus-preocupaciones"><strong>cómo nuestra metodología afronta las preocupaciones de los autores</strong></a> al utilizar la inteligencia artificial.</p>
+<h2 id="fuentes-de-referencia">Fuentes de referencia</h2><ul class="sources">
+<li>UNESCO. <a href="https://www.unesco.org/es/articles/guia-para-el-uso-de-ia-generativa-en-educacion-e-investigacion" rel="noopener noreferrer" target="_blank">Guía para el uso de IA generativa en educación e investigación</a>.</li>
+<li>Amazon Kindle Direct Publishing. <a href="https://kdp.amazon.com/es_ES/help/topic/G200672390" rel="noopener noreferrer" target="_blank">Pautas de contenido: contenido relacionado con la inteligencia artificial</a>.</li>
+<li>Organización Mundial de la Propiedad Intelectual. <a href="https://www.wipo.int/es/web/copyright/faq-copyright" rel="noopener noreferrer" target="_blank">Preguntas frecuentes sobre el derecho de autor</a>.</li>
+<li>Perú. Decreto Legislativo N.º 822, Ley sobre el Derecho de Autor, artículo 2, numerales 1 y 17. <a href="https://www.wipo.int/wipolex/es/text/507001" rel="noopener noreferrer" target="_blank">Consultar el texto</a>.</li>
+<li>El Peruano (29 de septiembre de 2026). <a href="https://www.elperuano.pe/noticia/305715-sin-prueba-no-hay-registro-indecopi-rechaza-otorgar-derecho-de-autor-a-tres-imagenes-hechas-con-ia" rel="noopener noreferrer" target="_blank">Sin prueba no hay registro: Indecopi rechaza otorgar derecho de autor a tres imágenes hechas con IA</a>.</li>
+<li>Ungaro Denegri, A. (2026). <a href="https://revistas.ulima.edu.pe/index.php/Ius_et_Praxis/article/view/8580" rel="noopener noreferrer" target="_blank">Derechos de autor e inteligencia artificial: la autoría en el Perú</a>. Ius et Praxis, 61, 237-253.</li>
+<li>OpenAI. <a href="https://help.openai.com/es-419/articles/7730893-data-controls-in-chatgpt" rel="noopener noreferrer" target="_blank">Controles de datos en ChatGPT</a>.</li></ul><div class="end-cta">
+<h2>¿Te gustaría escribir un libro?</h2>
+<p>Conoce nuestro programa y descubre cómo podemos llevarte, paso a paso, desde tus ideas hasta la publicación en Amazon.</p>
+<a class="button" data-local="" href="../#inscripcion">Quiero escribir mi libro</a>
+</div><nav aria-label="Otras guías" class="related"><h2>Otras guías para autores</h2><ul><li><a data-local="" href="../como-escribir-un-libro/">Cómo escribir tu primer libro</a></li><li><a data-local="" href="../tipos-de-libros/">¿Qué tipo de libro quieres escribir?</a></li><li><a data-local="" href="../asesoria-para-escribir-un-libro/">Asesoría para escribir y publicar tu primer libro</a></li><li><a data-local="" href="../como-publicar-un-libro-en-peru/">Cómo publicar un libro en Perú</a></li></ul></nav></article>
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="shell">
+<div class="footer-credits"><span>© Arquitectas de Autores Publicados</span><span class="site-credit">Sitio web creado por No Hay Plan B S.A.C.</span></div>
+<a data-local="" href="../#contacto">Contacto</a>
+</div>
+</footer>
+<script>if(location.protocol==='file:'){document.querySelectorAll('a[data-local]').forEach(a=>{const h=a.getAttribute('href');const i=h.indexOf('#');const path=i<0?h:h.slice(0,i);const hash=i<0?'':h.slice(i);if(path.endsWith('/'))a.setAttribute('href',path+'index.html'+hash);});}</script><script>(()=>{const header=document.querySelector('.sitehead'),menu=header.querySelector('#menu-toggle'),nav=header.querySelector('#navlinks'),drop=nav.querySelector('.nav-dropdown'),summary=drop.querySelector('summary'),compact=matchMedia('(max-width:1070px)');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');drop.open=false}menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true')}});nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('click',e=>{if(!header.contains(e.target))closeMenu();else if(!drop.contains(e.target))drop.open=false});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(drop.open){drop.open=false;summary.focus()}else if(nav.classList.contains('open')){closeMenu();menu.focus()}});compact.addEventListener('change',closeMenu);window.addEventListener('pageshow',closeMenu)})();</script></body>
+</html>
